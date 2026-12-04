@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шифр Цезаря | Мастер-класс</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="matrix-bg"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="btn-close"></span>
+                    <span class="btn-minimize"></span>
+                    <span class="btn-maximize"></span>
+                </div>
+                <div class="terminal-title">caesar_cipher.exe</div>
+            </div>
+            <h1 class="title glitch" data-text="ШИФР ЦЕЗАРЯ">
+                ШИФР ЦЕЗАРЯ
+            </h1>
+            <p class="subtitle">// Мастер-класс: научись взламывать шифры</p>
+        </header>
+
+        <main class="main-content">
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">01</span>
+                    <h2 class="step-title">Введи секретное послание</h2>
+                </div>
+                <label for="inputText" class="input-label">
+                    <span class="prompt">></span> Текст:
+                </label>
+                <textarea id="inputText" class="input-area" placeholder="Введи сообщение..." rows="4"></textarea>
+            </section>
+
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">02</span>
+                    <h2 class="step-title">Выбери ключ сдвига</h2>
+                </div>
+                <label class="input-label">
+                    <span class="prompt">></span> Сдвиг: <span id="shiftDisplay" class="shift-number">3</span>
+                </label>
+                <div class="shift-controls">
+                    <button id="decreaseShift" class="shift-btn">-</button>
+                    <input type="range" id="shiftValue" min="0" max="32" value="3" class="shift-slider">
+                    <button id="increaseShift" class="shift-btn">+</button>
+                </div>
+            </section>
+
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">03</span>
+                    <h2 class="step-title">Запусти шифрование</h2>
+                </div>
+                <div class="buttons-section">
+                    <button id="encryptBtn" class="action-btn encrypt-btn">
+                        <span class="btn-text">ЗАШИФРОВАТЬ</span>
+                    </button>
+                    <button id="decryptBtn" class="action-btn decrypt-btn">
+                        <span class="btn-text">РАСШИФРОВАТЬ</span>
+                    </button>
+                    <button id="clearBtn" class="action-btn clear-btn">
+                        <span class="btn-text">ОЧИСТИТЬ</span>
+                    </button>
+                </div>
+                <div id="statusMessage" class="status-message"></div>
+            </section>
+
+            <section class="step-section">
+                <div class="step-header">
+                    <span class="step-number">04</span>
+                    <h2 class="step-title">Считай вручную и запиши ответ</h2>
+                    <p class="step-hint">Используй алфавит ниже, чтобы найти каждую букву самостоятельно</p>
+                </div>
+                <div class="working-alphabet">
+                    <div id="workingAlphabet" class="working-alphabet-grid"></div>
+                    <div class="alphabet-legend">
+                        <span class="legend-item">
+                            <span class="legend-box legend-upper"></span> Верхний регистр
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-box legend-lower"></span> Нижний регистр
+                        </span>
+                    </div>
+                </div>
+
+                <div class="my-answer-section">
+                    <label for="myAnswer" class="input-label">
+                        <span class="prompt">></span> Мой ответ (то, что получилось у тебя):
+                    </label>
+                    <textarea id="myAnswer" class="input-area my-answer-area" placeholder="Впиши сюда свой результат, который ты посчитал вручную..." rows="3"></textarea>
+                </div>
+            </section>
+
+            <section class="step-section reveal-section">
+                <div class="step-header">
+                    <span class="step-number">05</span>
+                    <h2 class="step-title">Проверь себя</h2>
+                    <p class="step-hint">Нажми кнопку — система сравнит твой ответ с правильным</p>
+                </div>
+                <button id="revealBtn" class="action-btn reveal-btn" disabled>
+                    <span class="btn-text">ПРОВЕРИТЬ И ПОКАЗАТЬ РЕЗУЛЬТАТ</span>
+                </button>
+
+                <div id="resultBlock" class="result-block hidden">
+            
+                    <div id="compareBlock" class="compare-block"></div>
+
+                    <label class="input-label">
+                        <span class="prompt">></span> Правильный результат:
+                    </label>
+                    <div id="outputText" class="output-area">
+                        <span class="cursor">_</span>
+                    </div>
+
+                    <div class="cipher-alphabet-section">
+                        <label class="input-label">
+                            <span class="prompt">></span> Таблица шифра:
+                        </label>
+                        <div id="cipherAlphabet" class="cipher-alphabet-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-box">
+                    <h3 class="info-title">// Как это работает?</h3>
+                    <p class="info-text">
+                        Шифр Цезаря — один из древнейших методов шифрования. Каждая буква заменяется на другую, находящуюся на заданное количество позиций позже в алфавите. Например, при сдвиге 3:
+                        <span class="highlight">А &rarr; Г</span>,
+                        <span class="highlight">Б &rarr; Д</span>,
+                        <span class="highlight">В &rarr; Е</span>... Чтобы расшифровать — нужно сдвинуть буквы в обратную сторону.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>// Created for future programmers</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
